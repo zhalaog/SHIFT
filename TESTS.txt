@@ -1,0 +1,26 @@
+Windows / Python 3.12 / SMTP mock / Qt offscreen
+test_assistant_and_db (test_delivery.Delivery.test_assistant_and_db) ... ok
+test_code_and_old_password (test_delivery.Delivery.test_code_and_old_password) ... ok
+test_code_delivery (test_delivery.Delivery.test_code_delivery) ... ok
+test_export (test_delivery.Delivery.test_export) ... ok
+test_gui_input (test_delivery.Delivery.test_gui_input) ... ok
+test_gui_plan_logout (test_delivery.Delivery.test_gui_plan_logout) ... ok
+test_history_crud (test_delivery.Delivery.test_history_crud) ... ok
+test_mail (test_delivery.Delivery.test_mail) ... ok
+test_ocr_parser_and_rollback (test_delivery.Delivery.test_ocr_parser_and_rollback) ... ok
+test_profile_roundtrip (test_delivery.Delivery.test_profile_roundtrip) ... ok
+test_registration_unique (test_delivery.Delivery.test_registration_unique) ... ok
+test_wsm_load (test_delivery.Delivery.test_wsm_load) ... ok
+test_custom_city_and_logo (test_shift_schedule.MarketTests.test_custom_city_and_logo) ... ok
+test_locations_and_private_favorites_survive_restart (test_shift_schedule.MarketTests.test_locations_and_private_favorites_survive_restart) ... ok
+test_planned_work_blocks_conflicts_and_pay_is_reversible (test_shift_schedule.MarketTests.test_planned_work_blocks_conflicts_and_pay_is_reversible) ... ok
+test_adjacent_windows_merge_but_gaps_and_rest_block (test_shift_schedule.ScheduleTests.test_adjacent_windows_merge_but_gaps_and_rest_block) ... ok
+test_catalog_and_report_follow_added_and_removed_class (test_shift_schedule.ScheduleTests.test_catalog_and_report_follow_added_and_removed_class) ... ok
+test_class_overrides_free_time_down_to_one_minute (test_shift_schedule.ScheduleTests.test_class_overrides_free_time_down_to_one_minute) ... ok
+test_overnight_across_week_boundary (test_shift_schedule.ScheduleTests.test_overnight_across_week_boundary) ... ok
+test_profile_fallback_and_legacy_data (test_shift_schedule.ScheduleTests.test_profile_fallback_and_legacy_data) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.690s
+
+OK

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.idea/
+.venv/
+.env
+sent_emails/
+*.db
+*.db-*
+*.sqlite*
+SHIFT_Report*
+*.db3
