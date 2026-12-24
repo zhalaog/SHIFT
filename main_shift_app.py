@@ -482,7 +482,7 @@ class AuthScreen(QWidget):
         demo = self.backend.get_user_profile("demo@shift.invalid")
         if demo and demo["role"] == "student":
             self.backend.log_action(demo["email"], "Вход в систему", "Учебный режим")
-            self.on_login_success(demo)
+            self.on_login_success(dict(demo, _demo_session=True))
         else:
             QMessageBox.warning(self, "Деморежим", "Демо-профиль недоступен.")
 
@@ -536,6 +536,7 @@ class MainWorkspace(QWidget):
         super().__init__()
         self.backend = backend
         self.user_data = user_data
+        self.is_demo_session = bool(user_data.get("_demo_session"))
         self.on_logout = on_logout
         self.nav_buttons = []
         self.location = backend.search_city(user_data["email"])
@@ -570,7 +571,7 @@ class MainWorkspace(QWidget):
             self.nav_buttons.append(btn)
         sb_layout.addStretch()
         helper = tool_button("  Помощник", "chat", "NavBtn")
-        helper.clicked.connect(lambda: Assistant(self).exec())
+        helper.clicked.connect(self.open_assistant)
         sb_layout.addWidget(helper)
         sb_layout.addWidget(ThemeButton())
         sb_layout.addSpacing(18)
@@ -680,6 +681,11 @@ class MainWorkspace(QWidget):
             self.sources.delay.start(800)
             self.city.setCurrentText(city)
             self.refresh_all_views()
+
+    def open_assistant(self):
+        if not hasattr(self, "assistant"):
+            self.assistant = Assistant(self, ShiftDetailDialog)
+        self.assistant.exec()
 
     def switch_page(self, index):
         changed = self.pages.currentIndex() != index
@@ -914,6 +920,8 @@ class MainWorkspace(QWidget):
             include_unavailable=not available, plan=self.week_plan,
             city=ALL_CITIES if saved else self.location, favorites_only=saved,
         )
+        if not self.is_demo_session:
+            shifts = [s for s in shifts if not s["is_demo"]]
         self.catalog_jobs = self.jobs_on_day(shifts, self.job_day.currentIndex()) if available else shifts
         summary = "Все города" if saved else self.location
         if not saved and self.location not in (ALL_CITIES, REMOTE):
@@ -1872,7 +1880,7 @@ class MainWorkspace(QWidget):
                       if hours else "Добавьте время для работы, чтобы получать подходящие смены.")
         self.schedule_hint.setText(source)
         actual = [shift for shift in shifts if not shift["is_demo"]]
-        self.matches = actual or shifts
+        self.matches = (actual or shifts) if self.is_demo_session else actual
         self.select_day(self.dashboard_days.checkedId())
         self.income_value.setText(pay)
         self.refresh_shifts_view(keep_position=keep_jobs_position)
@@ -1914,6 +1922,9 @@ class ShiftMainApplication(QMainWindow):
 
     def logout_to_auth(self):
         if hasattr(self, "workspace"):
+            if hasattr(self.workspace, "assistant"):
+                self.workspace.assistant.reset()
+                self.workspace.assistant.close()
             self.backend.end_session(self.workspace.user_data["email"])
             self.workspace.sources.timer.stop()
             self.workspace.sources.delay.stop()
@@ -1927,7 +1938,7 @@ class ShiftMainApplication(QMainWindow):
         self.root_stack.setCurrentWidget(self.auth_screen)
 
 
-if __name__ == "__main__":
+def main():
     app = QApplication(sys.argv)
     setup_app(app)
     def handle_error(kind, error, tb):
@@ -1943,3 +1954,7 @@ if __name__ == "__main__":
         err_msg = traceback.format_exc()
         QMessageBox.critical(None, "Критическая ошибка запуска SHIFT", err_msg)
         sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

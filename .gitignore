@@ -9,3 +9,6 @@ sent_emails/
 *.sqlite*
 SHIFT_Report*
 *.db3
+SHIFT_AI/
+*.gguf
+*.part

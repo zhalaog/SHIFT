@@ -1,4 +1,13 @@
-Windows / Python 3.12 / SMTP mock / Qt offscreen
+test_card_to_calendar (test_assistant.ChatTests.test_card_to_calendar) ... ok
+test_demo_session (test_assistant.ChatTests.test_demo_session) ... ok
+test_filter_followup (test_assistant.ChatTests.test_filter_followup) ... ok
+test_paging (test_assistant.ChatTests.test_paging) ... ok
+test_projection (test_assistant.ChatTests.test_projection) ... ok
+test_regular_profile (test_assistant.ChatTests.test_regular_profile) ... ok
+test_reply_and_general_chat (test_assistant.ChatTests.test_reply_and_general_chat) ... ok
+test_schedule_followup (test_assistant.ChatTests.test_schedule_followup) ... ok
+test_time_and_conflict (test_assistant.ChatTests.test_time_and_conflict) ... ok
+test_without_model (test_assistant.ChatTests.test_without_model) ... ok
 test_assistant_and_db (test_delivery.Delivery.test_assistant_and_db) ... ok
 test_code_and_old_password (test_delivery.Delivery.test_code_and_old_password) ... ok
 test_code_delivery (test_delivery.Delivery.test_code_delivery) ... ok
@@ -21,6 +30,6 @@ test_overnight_across_week_boundary (test_shift_schedule.ScheduleTests.test_over
 test_profile_fallback_and_legacy_data (test_shift_schedule.ScheduleTests.test_profile_fallback_and_legacy_data) ... ok
 
 ----------------------------------------------------------------------
-Ran 20 tests in 4.690s
+Ran 30 tests in 15.584s
 
 OK
